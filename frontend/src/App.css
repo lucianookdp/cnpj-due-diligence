@@ -217,10 +217,13 @@
 }
 
 @media (max-width: 390px) {
-  .app-header { align-items: center; }
+  .app-header { align-items: center; gap: var(--space-1); }
+  .app-header h1 { font-size: 1.125rem; }
   .app-header-tagline { display: none; }
   .app-brand { gap: var(--space-2); }
+  .app-logo { width: 30px; height: 30px; }
   .app-header-actions { gap: var(--space-1); }
+  .app-header-actions .btn-sm { padding: 6px 8px; }
   .demo-examples { grid-template-columns: 1fr; }
 }
 
