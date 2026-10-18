@@ -104,14 +104,14 @@ export function BatchCheck({ onError }: BatchCheckProps) {
       </h2>
       <p className="text-faint text-sm" style={{ marginTop: 0 }}>
         Cole uma lista de CNPJs ou escolha uma planilha em CSV. O arquivo é lido no seu navegador:
-        só os CNPJs encontrados são enviados. Até {MAX_BATCH_SIZE} por vez.
+        os CNPJs são analisados localmente. Use 12.345.678/0001-95 e 11.222.333/0001-81 para ver resultados. Até {MAX_BATCH_SIZE} por vez.
       </p>
 
       <form onSubmit={handleSubmit}>
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder={"11.222.333/0001-81\n33.000.167/0001-01"}
+          placeholder={"12.345.678/0001-95\n11.222.333/0001-81"}
           rows={4}
           maxLength={MAX_FILE_BYTES}
           className="batch-textarea"

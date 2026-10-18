@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import { addToWatchlist, ApiRequestError, fetchCompany, fetchGraph, pdfUrl } from "../api/client";
+import { addToWatchlist, ApiRequestError, fetchCompany, fetchGraph } from "../api/client";
 import type { Company, Graph } from "../api/types";
 import { CompanyCard } from "../components/CompanyCard";
 import { GraphView } from "../components/GraphView";
@@ -90,14 +90,15 @@ export function HomePage({ authenticated }: HomePageProps) {
   return (
     <>
       <div className="hero">
+        <div className="alert-banner">Demonstração interativa com empresas e dados fictícios. Nenhuma consulta real é feita. Dados e alterações ficam neste navegador.</div>
         <span className="hero-badge">
           <Icon name="shield" size={13} />
-          Fontes 100% públicas e oficiais
+          Cenários fictícios para demonstração
         </span>
         <h2 className="hero-title">Due diligence de qualquer empresa brasileira</h2>
         <p className="hero-subtitle">
           Dossiê cadastral, grafo societário, listas restritivas e score de risco explicável,
-          a partir de um CNPJ.
+          a partir de um CNPJ de exemplo.
         </p>
 
         <form onSubmit={handleSearch} className="card hero-search-form">
@@ -133,6 +134,10 @@ export function HomePage({ authenticated }: HomePageProps) {
             placeholder="Atividade esperada da empresa (opcional, ex: venda de peças automotivas)"
           />
         </form>
+        <div className="field-row" style={{ justifyContent: "center", marginTop: "var(--space-2)" }}>
+          <button type="button" onClick={() => { setCnpjInput("12.345.678/0001-95"); void runSearch("12345678000195"); navigate("/empresa/12345678000195"); }}>Empresa fictícia regular</button>
+          <button type="button" onClick={() => { setCnpjInput("11.222.333/0001-81"); void runSearch("11222333000181"); navigate("/empresa/11222333000181"); }}>Empresa fictícia com alertas</button>
+        </div>
       </div>
 
       {error && <div className="alert-banner alert-danger">{error}</div>}
@@ -145,7 +150,7 @@ export function HomePage({ authenticated }: HomePageProps) {
               <Icon name="building" size={20} />
             </span>
             <h3>Dossiê completo</h3>
-            <p>Dados cadastrais, quadro societário e histórico direto da Receita Federal.</p>
+            <p>Explore dados cadastrais e quadro societário nos cenários fictícios.</p>
           </div>
           <div className="feature-card">
             <span className="feature-icon">
@@ -166,7 +171,7 @@ export function HomePage({ authenticated }: HomePageProps) {
               <Icon name="bookmark" size={20} />
             </span>
             <h3>Monitoramento</h3>
-            <p>Acompanhe CNPJs na carteira e receba alerta quando algo relevante mudar.</p>
+            <p>Monte uma carteira de exemplo salva neste navegador.</p>
           </div>
         </div>
       )}
@@ -195,16 +200,10 @@ export function HomePage({ authenticated }: HomePageProps) {
             className="field-row animate-fade-in-up"
             style={{ marginBottom: "var(--space-3)" }}
           >
-            <a
-              href={pdfUrl(company.cnpj, expectedActivityInput || undefined)}
-              target="_blank"
-              rel="noreferrer"
-            >
-              <button type="button" className="btn-with-icon">
+              <button type="button" className="btn-with-icon" onClick={() => window.print()}>
                 <Icon name="download" size={16} />
-                Baixar PDF
+                Salvar PDF
               </button>
-            </a>
             {authenticated && (
               <button type="button" className="btn-with-icon" onClick={handleAddCurrentToWatchlist}>
                 <Icon name="plus" size={16} />

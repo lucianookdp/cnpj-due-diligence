@@ -8,7 +8,12 @@ computes an explainable 0 to 100 risk score. Dossiers export to PDF. Logged-in u
 monitor a CNPJ on a watchlist, get alerted when something changes, and check up to 50 CNPJs at
 once from a pasted list or a CSV (read in the browser; only the CNPJs are sent).
 
-**Live demo**: https://lucianookdp.github.io/cnpj-due-diligence/
+**Interactive Pages demo**: https://lucianookdp.github.io/cnpj-due-diligence/
+
+The Pages demo uses two fictional company records and browser storage for its
+watchlist and batch results. It makes no API requests. Other CNPJs receive a
+clear "not available in this demo" response. The backend source remains here
+as the original implementation, but is not used by the Pages site.
 
 Search is CNPJ-only, no lookup by natural-person name (per Brazil's LGPD). People appear only
 as company partners, with the same fields Receita Federal already discloses publicly.
@@ -18,7 +23,7 @@ as company partners, with the same fields Receita Federal already discloses publ
 - **Backend**: Python, FastAPI, SQLAlchemy, PostgreSQL.
 - **Frontend**: React, TypeScript, Vite, Cytoscape.js (graph view).
 - **Data sources**: Minha Receita, BrasilAPI, Portal da Transparência.
-- **Deploy**: frontend on GitHub Pages, API and database on Railway (Hobby plan).
+- **Deploy**: standalone frontend demo on GitHub Pages.
 - **Job queue**: Postgres as the queue (no Redis/Celery).
 
 ## Running locally
@@ -65,17 +70,9 @@ docker compose up --build
 
 ## Deploy
 
-The API and Postgres database run on Railway, deployed straight from this repo's
-`backend/Dockerfile`. The frontend is published to GitHub Pages via GitHub Actions on every
-push to `main`. A GitHub Actions cron calls an internal endpoint every 6 hours to run periodic
-tasks (refreshing restrictive lists, reprocessing the watchlist), authenticated with a
-`WORKER_TRIGGER_SECRET` shared between Railway and a matching GitHub Actions secret.
-
-Federal debt ("dívida ativa da União") comes from PGFN's quarterly open data, about 1.4 GB
-zipped. A monthly GitHub Actions job (`pgfn-refresh.yml`) checks whether a new quarter is out,
-and only then downloads it on the runner, keeps companies with at least R$ 100,000 being actively
-collected (about 670,000 of them, ~70 MB), and uploads that small summary to the API with the same secret. The server never
-downloads the raw files, and the table is swapped in one transaction.
+The standalone frontend demo is published to GitHub Pages via GitHub Actions
+on every push to `main`. Scheduled jobs that called the retired Railway API
+were removed.
 
 ## Configuration
 

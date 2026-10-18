@@ -30,6 +30,7 @@ export function AuthForm({ onAuthenticated }: AuthFormProps) {
   return (
     <div className="card auth-card">
       <h2>{mode === "login" ? "Entrar" : "Criar conta"}</h2>
+      <p>Conta de demonstração local. Use um e-mail fictício e uma senha de exemplo; não há cadastro real.</p>
       <form onSubmit={handleSubmit} className="field-group">
         <input
           type="email"
