@@ -90,7 +90,7 @@ export function HomePage({ authenticated }: HomePageProps) {
   return (
     <>
       <div className="hero">
-        <div className="alert-banner">Demonstração interativa com empresas e dados fictícios. Nenhuma consulta real é feita. Dados e alterações ficam neste navegador.</div>
+        <div className="demo-notice"><strong>Demonstração interativa</strong><span>Explore empresas fictícias. Dados e alterações ficam neste navegador.</span></div>
         <span className="hero-badge">
           <Icon name="shield" size={13} />
           Cenários fictícios para demonstração
@@ -134,7 +134,7 @@ export function HomePage({ authenticated }: HomePageProps) {
             placeholder="Atividade esperada da empresa (opcional, ex: venda de peças automotivas)"
           />
         </form>
-        <div className="field-row" style={{ justifyContent: "center", marginTop: "var(--space-2)" }}>
+        <div className="demo-examples">
           <button type="button" onClick={() => { setCnpjInput("12.345.678/0001-95"); void runSearch("12345678000195"); navigate("/empresa/12345678000195"); }}>Empresa fictícia regular</button>
           <button type="button" onClick={() => { setCnpjInput("11.222.333/0001-81"); void runSearch("11222333000181"); navigate("/empresa/11222333000181"); }}>Empresa fictícia com alertas</button>
         </div>
