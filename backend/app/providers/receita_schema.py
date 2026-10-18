@@ -22,7 +22,7 @@ def _parse_date(value: str | None) -> date | None:
     if not value:
         return None
     try:
-        return datetime.strptime(value, "%Y-%m-%d").date()  # noqa: DTZ007 (date-only, no tz to attach)
+        return datetime.strptime(value, "%Y-%m-%d").date()
     except ValueError:
         return None
 
