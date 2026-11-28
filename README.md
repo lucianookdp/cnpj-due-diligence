@@ -80,5 +80,4 @@ See `.env.example` for all environment variables.
 
 ## License
 
-All rights reserved. See [LICENSE](LICENSE). This repository is public for portfolio and
-demonstration purposes only; it is not licensed for reuse.
+MIT License. See [LICENSE](LICENSE).
